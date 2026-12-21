@@ -85,4 +85,17 @@ jobs:
         run: python -m pip install -r requirements_test_minimum.txt
 
       - name: Run complete suite on the minimum version
-        run: python -m pytest tests/ -q
+        run: |
+          python -m coverage run --branch -m pytest tests/ -q --tb=short --junitxml=test-results/pytest.xml
+          python -m coverage report --show-missing
+          python -m coverage json -o test-results/coverage.json
+          python .github/scripts/check_coverage.py test-results/coverage.json
+
+      - name: Upload minimum-version test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: pytest-results-minimum
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
