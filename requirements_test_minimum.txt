@@ -3,3 +3,4 @@
 pytest-homeassistant-custom-component==0.13.354
 # Version 10 removes recover_adapter required by test fixtures.
 habluetooth==9.0.0
+coverage==7.13.4
