@@ -1,3 +1,5 @@
 # Minimum supported Home Assistant test environment.
 # pytest-homeassistant-custom-component 0.13.354 pins Home Assistant 2026.8.0.
 pytest-homeassistant-custom-component==0.13.354
+# Version 10 removes recover_adapter required by test fixtures.
+habluetooth==9.0.0
